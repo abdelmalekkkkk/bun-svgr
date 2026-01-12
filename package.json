@@ -1,0 +1,16 @@
+{
+  "name": "bun-svgr",
+  "type": "module",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@svgr/core": "^8.1.0",
+    "@svgr/plugin-jsx": "^8.1.0"
+  }
+}
