@@ -11,16 +11,13 @@ const plugin: BunPlugin = {
     build
       .onResolve({ filter: FILTER }, ({ path, resolveDir }) => {
         try {
-          const cleanPath = path.replace("?react", "");
-          const resolvedPath = Bun.resolveSync(cleanPath, resolveDir);
-
           return {
-            path: `${resolvedPath}?react`,
+            path: Bun.resolveSync(path, resolveDir),
             namespace: "svg",
           };
         } catch (e) {
           if (e instanceof ResolveMessage) {
-            throw new Error(`[bun-svgr] Could not find SVG file: "${e.specifier}" imported from "${e.referrer}". Please check the path.`);
+            return undefined;
           }
           throw e;
         }
