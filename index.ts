@@ -3,6 +3,8 @@ import type { BunPlugin } from "bun";
 
 const FILTER = /\.svg\?react$/;
 
+const cache = new Map<string, { mtime: number; contents: string }>();
+
 const plugin: BunPlugin = {
   name: "bun-svg",
   setup(build) {
@@ -21,10 +23,22 @@ const plugin: BunPlugin = {
         }
       })
       .onLoad({ filter: FILTER, namespace: "svg" }, async ({ path }) => {
-        const content = await Bun.file(path.replace("?react", "")).text();
+        const realPath = path.replace("?react", "");
+        const file = Bun.file(realPath);
+
+        const mtime = file.lastModified;
+        const cached = cache.get(realPath);
+        if (cached && cached.mtime === mtime) {
+          return { contents: cached.contents, loader: "tsx" };
+        }
+
+        const content = await file.text();
         const transformed = await transform(content, {
           plugins: ["@svgr/plugin-jsx"],
         });
+
+        cache.set(realPath, { mtime, contents: transformed });
+
         return {
           contents: transformed,
           loader: "tsx",
