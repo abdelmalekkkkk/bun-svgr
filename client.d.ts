@@ -1,13 +1,8 @@
 declare module "*.svg?react" {
-  import * as React from "react";
+  import type { FunctionComponent, SVGProps } from "react";
 
-  const ReactComponent: React.FunctionComponent<
-    React.ComponentProps<"svg"> & {
-      title?: string;
-      titleId?: string;
-      desc?: string;
-      descId?: string;
-    }
+  const ReactComponent: FunctionComponent<
+    SVGProps<SVGSVGElement> & { title?: string }
   >;
 
   export default ReactComponent;
